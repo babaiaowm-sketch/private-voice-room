@@ -1,1 +1,117 @@
-# private-voice-room
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Private Voice Room</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ background:radial-gradient(circle at top,#20234b,#080914 65%);
+ color:white;
+ font-family:Arial,sans-serif;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+}
+.card{
+ width:90%;
+ max-width:390px;
+ text-align:center;
+ padding:30px 20px;
+ background:#ffffff0b;
+ border:1px solid #ffffff20;
+ border-radius:25px;
+ box-shadow:0 0 40px #6d5cff20;
+}
+h1{letter-spacing:2px}
+input,button{
+ width:100%;
+ padding:15px;
+ border-radius:12px;
+ border:1px solid #ffffff30;
+ margin-top:15px;
+ font-size:16px;
+}
+input{background:#ffffff12;color:white}
+button{
+ background:#8274ff;
+ color:white;
+ border:0;
+ font-weight:bold;
+}
+#room{display:none}
+.seats{
+ display:flex;
+ gap:15px;
+ margin-top:35px;
+}
+.seat{
+ flex:1;
+ padding:25px 5px;
+ background:#ffffff12;
+ border:1px solid #ffffff30;
+ border-radius:18px;
+}
+.seat span{display:block;font-size:35px;margin-bottom:12px}
+.status{color:#aaa;font-size:13px}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="login">
+<h1>✦ PRIVATE ROOM</h1>
+<p>Only two souls, one space.</p>
+<input id="password" type="password" placeholder="Enter room password">
+<button onclick="enterRoom()">ENTER ROOM</button>
+<p id="error" style="color:#ff7777"></p>
+</div>
+
+<div class="card" id="room">
+<h1>VOICE ROOM</h1>
+<p class="status">Private • Two Seats</p>
+
+<div class="seats">
+<div class="seat">
+<span>🪑</span>
+Seat 1
+<p id="s1">Empty</p>
+<button onclick="sit(1)">Sit</button>
+</div>
+
+<div class="seat">
+<span>🪑</span>
+Seat 2
+<p id="s2">Empty</p>
+<button onclick="sit(2)">Sit</button>
+</div>
+</div>
+
+<p id="voiceStatus" class="status">Voice connection setup pending</p>
+</div>
+
+<script>
+const ROOM_PASSWORD="123456";
+
+function enterRoom(){
+ if(document.getElementById("password").value===ROOM_PASSWORD){
+ document.getElementById("login").style.display="none";
+ document.getElementById("room").style.display="block";
+ }else{
+ document.getElementById("error").innerText="Wrong password";
+ }
+}
+
+function sit(n){
+ let name=prompt("Enter your name");
+ if(!name)return;
+ document.getElementById("s"+n).innerText=name;
+}
+</script>
+
+</body>
+  </html>
